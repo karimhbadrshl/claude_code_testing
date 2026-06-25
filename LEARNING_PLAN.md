@@ -1,0 +1,135 @@
+# 2-Day Claude Code Learning Plan — Feature Tour
+
+## Context
+
+You're brand new to Claude Code and want a structured way to learn it over today (2026-06-25) and tomorrow, working from VSCode with this `claude_code_testing` repo as a safe sandbox. You want broad coverage — core workflows, the GitHub integration, building a small project, and the power/automation features — in a **breadth-first feature tour**: walk each capability deliberately, one at a time, so you finish with a working mental map of what Claude Code can do.
+
+This repo starts essentially empty (just a README), which is ideal: nothing to break, and most exercises will *create* the very files you'll then learn to manage. This `LEARNING_PLAN.md` is itself the first artifact — created, committed, and PR'd as the opening exercise.
+
+---
+
+## How to use this plan
+
+- Each block below is a feature to try. Do them roughly in order — later ones build on earlier ones.
+- Commands you type into the Claude Code prompt start with `/` (slash commands) or are plain English.
+- A `!` prefix runs a shell command in-session (e.g. `! git status`) so output lands in the chat.
+- Check the boxes (`- [ ]` → `- [x]`) as you go. Don't rush — the goal is recognition, not speed.
+
+---
+
+## DAY 1 — Core workflows + GitHub integration
+
+### Block 0: Prerequisites & GitHub connection check (15 min) — do this first
+The GitHub blocks later (Block 6, plus `/review`) can't run without a connection and a remote. Wire this up before you start, or at least before Block 6.
+- [ ] Confirm a GitHub connection exists. Ask: *"Who am I on GitHub?"* — this works if **either** (a) GitHub MCP tools like `get_me` are connected, **or** (b) the `gh` CLI is installed and authenticated (`! gh auth status`).
+- [ ] If neither is set up: in your local VSCode, connect the GitHub MCP server (or run `gh auth login`). The `/security-review` and `/review` PR exercises depend on one of these.
+- [ ] Ensure the repo has a remote: `! git remote -v`. If it's empty, create/link a GitHub repo — `! gh repo create` for a new one, or `! git remote add origin <url>` to attach an existing one.
+
+> Note: a cloud/remote Claude Code session may have none of these (no `gh`, no GitHub MCP, no remote). Block 0 is where you wire them up — most naturally from your local VSCode.
+
+### Block 1: Orientation (15 min)
+- [ ] Type `/help` to see built-in commands.
+- [ ] Type `/config` to view settings (theme, model). Try toggling the theme.
+- [ ] Try `/fast` to toggle fast mode (Opus with faster output) and notice the difference.
+- [ ] Ask: *"What can you do in this repo?"* — get a feel for conversational interaction.
+
+### Block 2: The everyday edit loop (45 min)
+- [ ] Ask Claude to **create a small file**, e.g. *"Create a Python script `hello.py` that prints a greeting with the current time."*
+- [ ] Ask it to **modify** that file (add an argument, change formatting). Watch how it reads before editing.
+- [ ] Ask it to **explain** a piece of its own code.
+- [ ] Intentionally introduce a bug, then ask Claude to **find and fix** it.
+- [ ] Try `! python hello.py` to run code in-session.
+
+### Block 3: Search & navigation (20 min)
+- [ ] Ask broad questions like *"Where is X defined?"* or *"Find all files that mention greeting."*
+- [ ] Notice it uses Grep/Glob/Explore rather than guessing. This scales to big repos later.
+
+### Block 4: Plan mode (20 min)
+- [ ] Ask for something multi-step (e.g. *"Plan a small CLI to-do app"*) and watch it use **plan mode** — exactly the mode that produced this file.
+- [ ] Learn the rhythm: it researches, asks questions, writes a plan, then waits for your approval before touching code.
+
+### Block 5: Git basics through Claude (30 min)
+- [ ] `! git status` and `! git log --oneline` to see state.
+- [ ] Ask Claude to **commit** your new files with a good message (it'll branch first if needed).
+- [ ] Review the diff it shows before approving.
+
+### Block 6: GitHub integration — the main event (60 min)
+Requires Block 0 to be green. Walk these end-to-end:
+- [ ] Re-confirm the connection: *"Who am I on GitHub?"* (uses `get_me` or `gh`).
+- [ ] Ask Claude to **create a feature branch** and make a small change on it.
+- [ ] Ask it to **open a Pull Request** with a title and body.
+- [ ] Try `/review` on the PR to get an AI code review.
+- [ ] Explore reading issues/PRs: *"List open issues/PRs in this repo."*
+- [ ] Optional: ask Claude to **create an issue**, then **reference and close it** from a commit/PR.
+
+### End of Day 1: Reflect (10 min)
+- [ ] Ask Claude to summarize what you did and save useful preferences to **memory** (e.g. your preferred commit style).
+
+---
+
+## DAY 2 — Power features + tie it together with a mini-project
+
+### Block 7: CLAUDE.md & project memory (20 min)
+- [ ] Run `/init` to generate a `CLAUDE.md` documenting the repo. Read it — this is how Claude stays oriented in a project.
+- [ ] Learn the difference between `CLAUDE.md` (project facts) and the **memory** system (cross-session facts about you).
+
+### Block 8: Slash commands & skills (30 min)
+Browse the real skills available, grouped by purpose:
+- **Review / quality:** `/code-review`, `/security-review`, `/simplify`, `/verify`, `/run`
+- **Project setup:** `/init`, `/review`
+- **Config / automation:** `/update-config`, `/fewer-permission-prompts`, `/keybindings-help`
+- **Research / reference:** `/deep-research`, `/claude-api`, `/loop`
+
+Then try them:
+- [ ] Run `/code-review` on your working changes.
+- [ ] Try `/security-review` on a deliberately sketchy snippet (e.g. a hardcoded password) and see what it flags.
+
+### Block 9: Subagents (30 min)
+- [ ] Ask a research question that fans out, e.g. *"Explore best practices for structuring a Python CLI and report back."* — observe it delegating to an **Explore** or **Plan** agent.
+- [ ] Note when delegation helps (broad search) vs. direct work (known file).
+
+### Block 10: Hooks & settings automation (40 min)
+- [ ] Use the `/update-config` skill or ask: *"Set up a hook that runs `python -m py_compile` after I edit any .py file."*
+- [ ] Learn that **automated "whenever X" behaviors live in hooks** (the harness runs them), not in memory.
+- [ ] Try `/fewer-permission-prompts` to auto-allowlist safe commands.
+
+### Block 11: Scheduled & looping tasks (20 min)
+- [ ] Use the `/loop` skill to run a prompt/command on a recurring interval (e.g. `/loop 10m /code-review`). Understand it's for *recurring, interval-based* tasks.
+- [ ] Ask in plain English for a scheduled/cron task (e.g. *"every weekday at 9am, summarize new commits"*) to see cron-style scheduling. Note these are session-scoped unless made durable, and recurring jobs may expire after a period of inactivity.
+
+### Block 12: MCP servers (20 min)
+- [ ] Ask Claude *"What MCP tools do I have access to?"* and learn how MCP extends Claude to external systems (GitHub, Atlassian, Notion, M365, etc.).
+- [ ] Note which integrations are actually connected in your setup — it varies by environment.
+
+### Block 13: Capstone mini-project (60–90 min)
+Tie it all together. Build a small but complete thing in this repo, e.g. a **CLI to-do app** or a **Markdown note organizer**:
+1. [ ] Ask Claude to **plan** it (plan mode).
+2. [ ] Build it across a couple of files with tests.
+3. [ ] `/code-review` and `/verify` (or `/run`) to confirm it works.
+4. [ ] Commit, push a branch, open a **PR**, run `/review`, then merge.
+5. [ ] Ask Claude to update `CLAUDE.md` and save any lasting preferences to memory.
+
+### End of Day 2: Wrap-up (15 min)
+- [ ] Ask Claude for a written recap of every feature you touched and which to use when.
+- [ ] Note 2–3 features you want to go deeper on next.
+
+---
+
+## Verification / "did it work?" checks
+
+You'll know the tour succeeded when, by end of Day 2, you have:
+- [ ] **GitHub connection confirmed** (`get_me` or `! gh auth status`) and a remote configured — this is the Block 0 gate; if it's not green, GitHub steps won't run.
+- [ ] A repo with real files, a generated `CLAUDE.md`, and commit history authored via Claude.
+- [ ] At least one **PR opened and merged** through the GitHub integration, with an AI review run on it.
+- [ ] One **hook** configured and observably firing after an edit.
+- [ ] A working **capstone mini-project** that runs (`! python ...` or `/run`).
+- [ ] A few **memory** entries capturing your preferences.
+
+If any GitHub step fails, go back to Block 0: if *"Who am I on GitHub?"* errors, the MCP connection / `gh` auth / remote needs attention before the PR exercises.
+
+---
+
+## Notes / flexibility
+- Times are rough; skip or linger as interest dictates. Breadth first — it's fine to only *recognize* a feature on day one and master it later.
+- Everything here is reversible and sandboxed. Experiment freely; you can always `! git reset` or delete files.
+- If a day runs short, the capstone (Block 13) is the best place to pull more hours into.
