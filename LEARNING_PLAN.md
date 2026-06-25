@@ -77,7 +77,7 @@ Requires Block 0 to be green. Walk these end-to-end:
 Browse the real skills available, grouped by purpose:
 - **Review / quality:** `/code-review`, `/security-review`, `/simplify`, `/verify`, `/run`
 - **Project setup:** `/init`, `/review`
-- **Config / automation:** `/update-config`, `/fewer-permission-prompts`, `/session-start-hook`, `/keybindings-help`
+- **Config / automation:** `/update-config`, `/fewer-permission-prompts`, `/keybindings-help`
 - **Research / reference:** `/deep-research`, `/claude-api`, `/loop`
 
 Then try them:
@@ -95,7 +95,7 @@ Then try them:
 
 ### Block 11: Scheduled & looping tasks (20 min)
 - [ ] Use the `/loop` skill to run a prompt/command on a recurring interval (e.g. `/loop 10m /code-review`). Understand it's for *recurring, interval-based* tasks.
-- [ ] Ask in plain English for a scheduled/cron task (e.g. *"every weekday at 9am, summarize new commits"*) to see cron-style scheduling. Note these are session-scoped unless made durable, and recurring jobs auto-expire after 7 days.
+- [ ] Ask in plain English for a scheduled/cron task (e.g. *"every weekday at 9am, summarize new commits"*) to see cron-style scheduling. Note these are session-scoped unless made durable, and recurring jobs may expire after a period of inactivity.
 
 ### Block 12: MCP servers (20 min)
 - [ ] Ask Claude *"What MCP tools do I have access to?"* and learn how MCP extends Claude to external systems (GitHub, Atlassian, Notion, M365, etc.).
