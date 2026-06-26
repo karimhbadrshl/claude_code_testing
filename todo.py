@@ -49,6 +49,9 @@ def cmd_done(n: int) -> None:
     if n < 1 or n > len(tasks):
         print(f"No task #{n}. There are {len(tasks)} task(s).")
         return
+    if tasks[n - 1].startswith("[x]"):
+        print(f"Task #{n} was already done.")
+        return
     tasks[n - 1] = tasks[n - 1].replace("[ ]", "[x]", 1)
     save(tasks)
     print(f"Marked task #{n} done.")
