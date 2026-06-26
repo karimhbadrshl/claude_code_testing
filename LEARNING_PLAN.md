@@ -48,10 +48,10 @@ The GitHub blocks later (Block 6, plus `/review`) can't run without a connection
 - [x] Ask for something multi-step (e.g. *"Plan a small CLI to-do app"*) and watch it use **plan mode** — exactly the mode that produced this file. ✅ Entered real plan mode via Shift+Tab; plan approved.
 - [x] Learn the rhythm: it researches, asks questions, writes a plan, then waits for your approval before touching code.
 
-### Block 5: Git basics through Claude (30 min)
-- [ ] `! git status` and `! git log --oneline` to see state.
-- [ ] Ask Claude to **commit** your new files with a good message (it'll branch first if needed).
-- [ ] Review the diff it shows before approving.
+### Block 5: Git basics through Claude (30 min) — ✅ done
+- [x] `! git status` and `! git log --oneline` to see state.
+- [x] Ask Claude to **commit** your new files with a good message (it'll branch first if needed). ✅ Branch `add-hello-and-todo-cli`, commit 6f35ea5; added .gitignore for todos.txt.
+- [x] Review the diff it shows before approving.
 
 ### Block 6: GitHub integration — the main event (60 min)
 Requires Block 0 to be green. Walk these end-to-end:
