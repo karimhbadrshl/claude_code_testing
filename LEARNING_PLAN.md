@@ -21,37 +21,37 @@ This repo starts essentially empty (just a README), which is ideal: nothing to b
 
 ### Block 0: Prerequisites & GitHub connection check (15 min) — do this first
 The GitHub blocks later (Block 6, plus `/review`) can't run without a connection and a remote. Wire this up before you start, or at least before Block 6.
-- [ ] Confirm a GitHub connection exists. Ask: *"Who am I on GitHub?"* — this works if **either** (a) GitHub MCP tools like `get_me` are connected, **or** (b) the `gh` CLI is installed and authenticated (`! gh auth status`).
+- [x] Confirm a GitHub connection exists. Ask: *"Who am I on GitHub?"* — this works if **either** (a) GitHub MCP tools like `get_me` are connected, **or** (b) the `gh` CLI is installed and authenticated (`! gh auth status`). ✅ Both connected — user is `karimhbadrshl`.
 - [ ] If neither is set up: in your local VSCode, connect the GitHub MCP server (or run `gh auth login`). The `/security-review` and `/review` PR exercises depend on one of these.
-- [ ] Ensure the repo has a remote: `! git remote -v`. If it's empty, create/link a GitHub repo — `! gh repo create` for a new one, or `! git remote add origin <url>` to attach an existing one.
+- [x] Ensure the repo has a remote: `! git remote -v`. ✅ `origin` → claude_code_testing. If it's empty, create/link a GitHub repo — `! gh repo create` for a new one, or `! git remote add origin <url>` to attach an existing one.
 
 > Note: a cloud/remote Claude Code session may have none of these (no `gh`, no GitHub MCP, no remote). Block 0 is where you wire them up — most naturally from your local VSCode.
 
-### Block 1: Orientation (15 min)
-- [ ] Type `/help` to see built-in commands.
-- [ ] Type `/config` to view settings (theme, model). Try toggling the theme.
-- [ ] Try `/fast` to toggle fast mode (Opus with faster output) and notice the difference.
-- [ ] Ask: *"What can you do in this repo?"* — get a feel for conversational interaction.
+### Block 1: Orientation (15 min) — ✅ done
+- [x] Type `/help` to see built-in commands.
+- [x] Type `/config` to view settings (theme, model). Try toggling the theme. ✅ Also tried `/color` (orange) and `/context` (token-usage breakdown — ~4% used).
+- [x] Try `/fast` to toggle fast mode (Opus with faster output) and notice the difference.
+- [x] Ask: *"What can you do in this repo?"* — get a feel for conversational interaction.
 
-### Block 2: The everyday edit loop (45 min)
-- [ ] Ask Claude to **create a small file**, e.g. *"Create a Python script `hello.py` that prints a greeting with the current time."*
-- [ ] Ask it to **modify** that file (add an argument, change formatting). Watch how it reads before editing.
-- [ ] Ask it to **explain** a piece of its own code.
-- [ ] Intentionally introduce a bug, then ask Claude to **find and fix** it.
-- [ ] Try `! python hello.py` to run code in-session.
+### Block 2: The everyday edit loop (45 min) — ✅ done
+- [x] Ask Claude to **create a small file**, e.g. *"Create a Python script `hello.py` that prints a greeting with the current time."*
+- [x] Ask it to **modify** that file (add an argument, change formatting). Watch how it reads before editing. ✅ Added `sys.argv` name argument.
+- [x] Ask it to **explain** a piece of its own code.
+- [x] Intentionally introduce a bug, then ask Claude to **find and fix** it. ✅ IndexError demo.
+- [x] Try `! python hello.py` to run code in-session. ✅ Note: interpreter is `py` on this machine, not `python`.
 
-### Block 3: Search & navigation (20 min)
-- [ ] Ask broad questions like *"Where is X defined?"* or *"Find all files that mention greeting."*
-- [ ] Notice it uses Grep/Glob/Explore rather than guessing. This scales to big repos later.
+### Block 3: Search & navigation (20 min) — ✅ done
+- [x] Ask broad questions like *"Where is X defined?"* or *"Find all files that mention greeting."* ✅ Found `greet` at hello.py:7; 4 "greeting" hits across 2 files.
+- [x] Notice it uses Grep/Glob/Explore rather than guessing. This scales to big repos later.
 
-### Block 4: Plan mode (20 min)
-- [ ] Ask for something multi-step (e.g. *"Plan a small CLI to-do app"*) and watch it use **plan mode** — exactly the mode that produced this file.
-- [ ] Learn the rhythm: it researches, asks questions, writes a plan, then waits for your approval before touching code.
+### Block 4: Plan mode (20 min) — ✅ done
+- [x] Ask for something multi-step (e.g. *"Plan a small CLI to-do app"*) and watch it use **plan mode** — exactly the mode that produced this file. ✅ Entered real plan mode via Shift+Tab; plan approved.
+- [x] Learn the rhythm: it researches, asks questions, writes a plan, then waits for your approval before touching code.
 
-### Block 5: Git basics through Claude (30 min)
-- [ ] `! git status` and `! git log --oneline` to see state.
-- [ ] Ask Claude to **commit** your new files with a good message (it'll branch first if needed).
-- [ ] Review the diff it shows before approving.
+### Block 5: Git basics through Claude (30 min) — ✅ done
+- [x] `! git status` and `! git log --oneline` to see state.
+- [x] Ask Claude to **commit** your new files with a good message (it'll branch first if needed). ✅ Branch `add-hello-and-todo-cli`, commit 6f35ea5; added .gitignore for todos.txt.
+- [x] Review the diff it shows before approving.
 
 ### Block 6: GitHub integration — the main event (60 min)
 Requires Block 0 to be green. Walk these end-to-end:
