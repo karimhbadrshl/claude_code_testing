@@ -69,9 +69,9 @@ Requires Block 0 to be green. Walk these end-to-end:
 
 ## DAY 2 — Power features + tie it together with a mini-project
 
-### Block 7: CLAUDE.md & project memory (20 min)
-- [ ] Run `/init` to generate a `CLAUDE.md` documenting the repo. Read it — this is how Claude stays oriented in a project.
-- [ ] Learn the difference between `CLAUDE.md` (project facts) and the **memory** system (cross-session facts about you).
+### Block 7: CLAUDE.md & project memory (20 min) — ✅ done
+- [x] Run `/init` to generate a `CLAUDE.md` documenting the repo. Read it — this is how Claude stays oriented in a project.
+- [x] Learn the difference between `CLAUDE.md` (project facts) and the **memory** system (cross-session facts about you). ✅ Also learned `/memory` edits CLAUDE.md (set $EDITOR=code --wait); auto-memory store is separate.
 
 ### Block 8: Slash commands & skills (30 min)
 Browse the real skills available, grouped by purpose:
@@ -81,17 +81,18 @@ Browse the real skills available, grouped by purpose:
 - **Research / reference:** `/deep-research`, `/claude-api`, `/loop`
 
 Then try them:
-- [ ] Run `/code-review` on your working changes.
-- [ ] Try `/security-review` on a deliberately sketchy snippet (e.g. a hardcoded password) and see what it flags.
+- [x] Run `/code-review` on your working changes. ✅ Docs-only diff; verified CLAUDE.md claims, clean.
+- [x] Try `/security-review` on a deliberately sketchy snippet (e.g. a hardcoded password) and see what it flags. ✅ Flagged eval RCE, 2× command injection, SQLi (High) + weak crypto (Medium); notably excluded hardcoded secrets by design.
+- [x] Bonus: ran `/verify` — drove the todo.py CLI end-to-end with probes (runtime observation, vs `/code-review` which reads the diff).
 
-### Block 9: Subagents (30 min)
-- [ ] Ask a research question that fans out, e.g. *"Explore best practices for structuring a Python CLI and report back."* — observe it delegating to an **Explore** or **Plan** agent.
-- [ ] Note when delegation helps (broad search) vs. direct work (known file).
+### Block 9: Subagents (30 min) — ✅ done
+- [x] Ask a research question that fans out, e.g. *"Explore best practices for structuring a Python CLI and report back."* — observe it delegating to an **Explore** or **Plan** agent. ✅ Ran TWO in parallel: a general-purpose agent (CLI best practices) + an Explore agent (todo.py structure → recommended keeping module-level functions, no class).
+- [x] Note when delegation helps (broad search) vs. direct work (known file). ✅ Delegate broad/uncertain scope; do narrow/known work inline (e.g. a Grep).
 
-### Block 10: Hooks & settings automation (40 min)
-- [ ] Use the `/update-config` skill or ask: *"Set up a hook that runs `python -m py_compile` after I edit any .py file."*
-- [ ] Learn that **automated "whenever X" behaviors live in hooks** (the harness runs them), not in memory.
-- [ ] Try `/fewer-permission-prompts` to auto-allowlist safe commands.
+### Block 10: Hooks & settings automation (40 min) — ✅ done
+- [x] Use the `/update-config` skill or ask: *"Set up a hook that runs `python -m py_compile` after I edit any .py file."* ✅ Added a PostToolUse(Write|Edit) hook → `~/.claude/py-compile-hook.sh`; proved it fires by writing a syntax error and watching it get caught + fed back.
+- [x] Learn that **automated "whenever X" behaviors live in hooks** (the harness runs them), not in memory.
+- [x] Try `/fewer-permission-prompts` to auto-allowlist safe commands. ✅ Scanned transcripts; added 5 read-only GitHub MCP tools to project `.claude/settings.json`. Learned Claude Code already auto-allows common read-only commands, and interpreters/mutations must never be allowlisted.
 
 ### Block 11: Scheduled & looping tasks (20 min)
 - [ ] Use the `/loop` skill to run a prompt/command on a recurring interval (e.g. `/loop 10m /code-review`). Understand it's for *recurring, interval-based* tasks.
