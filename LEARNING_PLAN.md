@@ -53,17 +53,17 @@ The GitHub blocks later (Block 6, plus `/review`) can't run without a connection
 - [x] Ask Claude to **commit** your new files with a good message (it'll branch first if needed). ✅ Branch `add-hello-and-todo-cli`, commit 6f35ea5; added .gitignore for todos.txt.
 - [x] Review the diff it shows before approving.
 
-### Block 6: GitHub integration — the main event (60 min)
+### Block 6: GitHub integration — the main event (60 min) — ✅ done
 Requires Block 0 to be green. Walk these end-to-end:
-- [ ] Re-confirm the connection: *"Who am I on GitHub?"* (uses `get_me` or `gh`).
-- [ ] Ask Claude to **create a feature branch** and make a small change on it.
-- [ ] Ask it to **open a Pull Request** with a title and body.
-- [ ] Try `/review` on the PR to get an AI code review.
-- [ ] Explore reading issues/PRs: *"List open issues/PRs in this repo."*
-- [ ] Optional: ask Claude to **create an issue**, then **reference and close it** from a commit/PR.
+- [x] Re-confirm the connection: *"Who am I on GitHub?"* (uses `get_me` or `gh`).
+- [x] Ask Claude to **create a feature branch** and make a small change on it.
+- [x] Ask it to **open a Pull Request** with a title and body. ✅ PR #2.
+- [x] Try `/review` on the PR to get an AI code review. ✅ Came back clean; surfaced 1 minor note.
+- [x] Explore reading issues/PRs: *"List open issues/PRs in this repo."*
+- [x] Optional: ask Claude to **create an issue**, then **reference and close it** from a commit/PR. ✅ Issue #3 → PR #4 (`Closes #3`) → merged → #3 auto-closed.
 
-### End of Day 1: Reflect (10 min)
-- [ ] Ask Claude to summarize what you did and save useful preferences to **memory** (e.g. your preferred commit style).
+### End of Day 1: Reflect (10 min) — ✅ done
+- [x] Ask Claude to summarize what you did and save useful preferences to **memory** (e.g. your preferred commit style). ✅ Saved `commit-style` and `py-interpreter` memories.
 
 ---
 
