@@ -102,17 +102,17 @@ Then try them:
 - [x] Ask Claude *"What MCP tools do I have access to?"* and learn how MCP extends Claude to external systems (GitHub, Atlassian, Notion, M365, etc.). ✅ ~134 tools across ~20+ servers.
 - [x] Note which integrations are actually connected in your setup — it varies by environment. ✅ Connected: GitHub (plugin), M365, Atlassian Rovo, Excalidraw, IDE. Many others available but need auth at claude.ai/customize/connectors. "Available" ≠ "connected".
 
-### Block 13: Capstone mini-project (60–90 min)
+### Block 13: Capstone mini-project (60–90 min) — ✅ done (built `notes.py`, a Markdown note organizer)
 Tie it all together. Build a small but complete thing in this repo, e.g. a **CLI to-do app** or a **Markdown note organizer**:
-1. [ ] Ask Claude to **plan** it (plan mode).
-2. [ ] Build it across a couple of files with tests.
-3. [ ] `/code-review` and `/verify` (or `/run`) to confirm it works.
-4. [ ] Commit, push a branch, open a **PR**, run `/review`, then merge.
-5. [ ] Ask Claude to update `CLAUDE.md` and save any lasting preferences to memory.
+1. [x] Ask Claude to **plan** it (plan mode). ✅ Real plan mode; clarified storage/commands/test framework, approved.
+2. [x] Build it across a couple of files with tests. ✅ `notes.py` + `test_notes.py` (10 pytest tests) + `requirements-dev.txt`.
+3. [x] `/code-review` and `/verify` (or `/run`) to confirm it works. ✅ 10/10 tests pass; `/verify` drove the CLI with probes; `/code-review` clean.
+4. [x] Commit, push a branch, open a **PR**, run `/review`, then merge. ✅ PR #5 squash-merged (skipped redundant `/review` — diff identical to the passed `/code-review`).
+5. [x] Ask Claude to update `CLAUDE.md` and save any lasting preferences to memory. ✅ CLAUDE.md updated (notes.py, Testing section, pytest dev dep); saved `prefers-pytest` memory.
 
-### End of Day 2: Wrap-up (15 min)
-- [ ] Ask Claude for a written recap of every feature you touched and which to use when.
-- [ ] Note 2–3 features you want to go deeper on next.
+### End of Day 2: Wrap-up (15 min) — ✅ done
+- [x] Ask Claude for a written recap of every feature you touched and which to use when. ✅ Field-guide recap delivered.
+- [x] Note 2–3 features you want to go deeper on next. ✅ Plan mode, hooks, parallel subagents.
 
 ---
 
