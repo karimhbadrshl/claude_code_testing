@@ -94,13 +94,13 @@ Then try them:
 - [x] Learn that **automated "whenever X" behaviors live in hooks** (the harness runs them), not in memory.
 - [x] Try `/fewer-permission-prompts` to auto-allowlist safe commands. ✅ Scanned transcripts; added 5 read-only GitHub MCP tools to project `.claude/settings.json`. Learned Claude Code already auto-allows common read-only commands, and interpreters/mutations must never be allowlisted.
 
-### Block 11: Scheduled & looping tasks (20 min)
-- [ ] Use the `/loop` skill to run a prompt/command on a recurring interval (e.g. `/loop 10m /code-review`). Understand it's for *recurring, interval-based* tasks.
-- [ ] Ask in plain English for a scheduled/cron task (e.g. *"every weekday at 9am, summarize new commits"*) to see cron-style scheduling. Note these are session-scoped unless made durable, and recurring jobs may expire after a period of inactivity.
+### Block 11: Scheduled & looping tasks (20 min) — ✅ done
+- [x] Use the `/loop` skill to run a prompt/command on a recurring interval (e.g. `/loop 10m /code-review`). Understand it's for *recurring, interval-based* tasks. ✅ Ran `/loop 1m /code-review`, watched it auto-fire, then cancelled via CronDelete. Session-scoped.
+- [x] Ask in plain English for a scheduled/cron task (e.g. *"every weekday at 9am, summarize new commits"*) to see cron-style scheduling. ✅ Created an hourly cloud routine (`/schedule`) to snapshot the repo tree + commit. Learned: cloud routines have a 1-hour minimum, run in Anthropic's cloud, and need their OWN GitHub auth (separate from local gh/MCP) — the run hit `github_repo_access_denied` until cloud GitHub is authorized.
 
-### Block 12: MCP servers (20 min)
-- [ ] Ask Claude *"What MCP tools do I have access to?"* and learn how MCP extends Claude to external systems (GitHub, Atlassian, Notion, M365, etc.).
-- [ ] Note which integrations are actually connected in your setup — it varies by environment.
+### Block 12: MCP servers (20 min) — ✅ done
+- [x] Ask Claude *"What MCP tools do I have access to?"* and learn how MCP extends Claude to external systems (GitHub, Atlassian, Notion, M365, etc.). ✅ ~134 tools across ~20+ servers.
+- [x] Note which integrations are actually connected in your setup — it varies by environment. ✅ Connected: GitHub (plugin), M365, Atlassian Rovo, Excalidraw, IDE. Many others available but need auth at claude.ai/customize/connectors. "Available" ≠ "connected".
 
 ### Block 13: Capstone mini-project (60–90 min)
 Tie it all together. Build a small but complete thing in this repo, e.g. a **CLI to-do app** or a **Markdown note organizer**:
