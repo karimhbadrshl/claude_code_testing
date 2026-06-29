@@ -1,0 +1,10 @@
+.
+./.gitignore
+./CLAUDE.md
+./LEARNING_PLAN.md
+./README.md
+./hello.py
+./notes.py
+./requirements-dev.txt
+./test_notes.py
+./todo.py
