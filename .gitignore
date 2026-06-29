@@ -1,6 +1,9 @@
 # Runtime data created by todo.py — user tasks, not source
 todos.txt
 
+# Runtime data created by notes.py — user notes, not source
+notes/
+
 # Python
 __pycache__/
 *.pyc
