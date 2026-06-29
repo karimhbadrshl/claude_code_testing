@@ -1,0 +1,12 @@
+.
+./.gitignore
+./CLAUDE.md
+./LEARNING_PLAN.md
+./README.md
+./hello.py
+./logs
+./logs/tree-20260629T1620Z.txt
+./notes.py
+./requirements-dev.txt
+./test_notes.py
+./todo.py
